@@ -1,0 +1,1 @@
+import {json,guard,sheets} from "../../_shared.js";export async function onRequestGet({request,env}){const d=await guard(request,env);if(d)return d;try{const r=await sheets(env,{action:"list"});return json({participants:r.participants||[]})}catch(e){return json({error:e.message},503)}}
