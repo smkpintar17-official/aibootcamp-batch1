@@ -1,1 +1,0 @@
-import {json,guard} from "../../_shared.js";export async function onRequestGet({request,env}){const denied=await guard(request,env);return denied||json({ok:true})}
